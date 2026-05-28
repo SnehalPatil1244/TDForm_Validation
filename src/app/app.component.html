@@ -1,0 +1,92 @@
+<div class="container">
+  <div class="row">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-body">
+          <form #singUp="ngForm" (ngSubmit)="onSubmit()">
+
+            <div class="form-group">
+              <label for="username">UserName*</label>
+              <input required 
+              minlength="6"
+              name="username"
+              ngModel
+              #username="ngModel"
+               type="text"
+               class="form-control"
+               pattern="[A-Za-z]+">
+               <strong class="text-danger" *ngIf="username.touched && username.hasError('required')">
+                Username Is Requried Filed.
+               </strong>
+               <br>
+               <ng-container *ngIf="username.dirty">
+               <strong class="text-danger" *ngIf="username.dirty && username.hasError('minlength')">
+                MinLength Of Username should be 
+                {{username.errors?.['minlength'].requiredLength}} and actual length is 
+                {{username.errors?.['minlength'].actualLength}}
+               </strong>
+               <strong class="text-danger" *ngIf="username.hasError('pattern')">
+                Plz Enter Valid UserName.
+               </strong>
+               </ng-container>
+            </div>
+
+             <div class="form-group">
+              <label for="email">Email*</label>
+              <input required 
+              name="email"
+              ngModel
+              #email="ngModel"
+               type="text"
+               class="form-control"
+               pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}">
+               <strong class="text-danger"
+               *ngIf="email.touched && email.hasError('required') "
+               >Email Is a Requried Field.</strong>
+
+               <strong  *ngIf="email.dirty && email.hasError('pattern')" class="text-danger">
+                Invalid Email Id
+
+               </strong>
+            </div>
+
+            <div class="form-group">
+              <label for="secrectQuestion">Secrect Question</label>
+              <select required name="secrectQuestion" ngModel #secrectQuestion="ngModel" class="form-control">
+                <option value="favbook">Favorite Book</option>
+                <option value="favsport">Favorite Sport</option>
+              </select>
+              <strong class="text-danger" *ngIf="secrectQuestion.touched && secrectQuestion.hasError('required')">
+                Favorite Question is a requried field.
+
+              </strong>
+            </div>
+
+            <div class="form-group">
+              <label for="answer">Answer</label>
+              <textarea required rows="4" class="form-control" name="answer" id="answer" ngModel  #answer="ngModel"></textarea>
+              <strong *ngIf="answer.touched && answer.hasError('required')" class="text-danger">Answer Is a requried field</strong>
+            </div>
+
+            <label for="issubscribed">
+              <input type="checkbox" name="issubscribed" #issubscribed="ngModel" ngModel id="issubscribed">
+              Subscribe For Daily E-mails.
+              <strong *ngIf="issubscribed.hasError('required')">Subscribe Is a required Field</strong>
+            </label>
+
+            <div class="form-control">
+              <input type="radio" name="macdevice" required #macdevice="ngModel" value="phone" ngModel>
+              phone
+               <input type="radio" name="macdevice" required #macdevice="ngModel" value="email" ngModel>
+              Email
+            </div>
+
+
+            <button class="btn btn-block btn-primary">Sign Up</button>
+            <button  (click)="onEdit()" type="button" class="btn btn-block btn-primary">Edit</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
